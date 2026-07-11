@@ -2,7 +2,7 @@ import React from 'react'
 import AddNewButton
  from '@/modules/dashboard/components/add-new';
 import AddRepo from '@/modules/dashboard/components/add-repo';
-import { getAllPlaygroundForUser } from '@/modules/dashboard/actions';
+import { deleteProjectById, duplicateProjectById, editProjectById, getAllPlaygroundForUser } from '@/modules/dashboard/actions';
 import EmptyState from '@/modules/dashboard/components/empty-state';
 
 import ProjectTable from '@/modules/dashboard/components/project-table';
@@ -24,9 +24,9 @@ import ProjectTable from '@/modules/dashboard/components/project-table';
         ):(
           <ProjectTable
            projects={playgrounds || []}
-           onDeleteProject ={() => {}}
-           onUpdateProject={()=>{}}
-           onDuplicateProject={()=>{}}
+           onDeleteProject ={deleteProjectById}
+           onUpdateProject={editProjectById}
+           onDuplicateProject={duplicateProjectById}
           />
         )}
       </div>
