@@ -67,6 +67,7 @@ model Playground{
   Starmark StarMark[]
   userId String
   user User  @relation(fields: [userId] ,references: [id] , onDelete: Cascade)
+  templateFiles TemplateFile[]
 }
 
 model StarMark{
@@ -79,4 +80,13 @@ user User  @relation(fields: [userId] ,references: [id] , onDelete: Cascade)
 playground  Playground  @relation(fields: [playgroundId] ,references: [id] , onDelete: Cascade)
 
 @@unique([userId,playgroundId])
+}
+
+model TemplateFile{
+  id String @id @default(cuid()) @map("_id")
+  content Json
+  playgroundId String @unique
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  playground Playground @relation(fields: [playgroundId] ,references: [id] , onDelete: Cascade)
 }
